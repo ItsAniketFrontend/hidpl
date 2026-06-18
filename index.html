@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIDPL — 3D Showcase</title>
+  <meta name="description" content="HIDPL interactive 3D model showcase. Rotate, zoom and explore in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Three.js via import map (CDN, no build step) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <h1 class="masthead__name">HIDPL</h1>
+      <p class="masthead__tagline">3D Portfolio — click any model to explore it in 3D</p>
+    </div>
+  </header>
+
+  <!-- ===== Model grid ===== -->
+  <main class="grid" id="grid" aria-label="3D model gallery"></main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> HIDPL</span>
+  </footer>
+
+  <!-- ===== 3D Viewer Modal ===== -->
+  <div class="viewer" id="viewer" aria-hidden="true">
+    <div class="viewer__bar">
+      <div class="viewer__info">
+        <strong id="viewer-title">Model</strong>
+        <span id="viewer-sub">Drag to rotate · Scroll to zoom · Right-drag to pan</span>
+      </div>
+      <div class="viewer__actions">
+        <button class="vbtn" id="btn-autorotate" title="Toggle auto-rotate">⟳ Auto</button>
+        <button class="vbtn" id="btn-reset" title="Reset view">⤢ Reset</button>
+        <button class="vbtn" id="btn-fullscreen" title="Fullscreen">⛶</button>
+        <button class="vbtn vbtn--close" id="btn-close" title="Close">✕</button>
+      </div>
+    </div>
+    <div class="viewer__stage" id="stage">
+      <div class="viewer__loader" id="loader">
+        <div class="spinner"></div>
+        <span id="loader-text">Loading 3D model…</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
